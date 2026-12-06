@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оля Лисова - стилист по волосам в Москве | Lisova stylist</title>
+<meta name="description" content="Стрижки, окрашивание, причёски и уход за волосами в Москве. Студия на ул. Новолесной, 5. Запись в Telegram @lisovastylist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234a322c'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23b98a4e'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --cream:#10130e;   /* глубокий оливково-чёрный фон */
+    --blush:#181f19;   /* поверхность (карточки, плашки) */
+    --rose:#867ba1;    /* приглушённый лавандовый для линий */
+    --rose-dark:#b7a8cf;
+    --choco:#efede6;   /* заголовки, почти белый */
+    --gold:#cbc1f2;    /* лавандовый акцент */
+    --olive:#8b9f7b;   /* оливковый акцент */
+    --text:#cfcec2;    /* основной текст */
+    --white:#1a201a;   /* "белое" = тёмная поверхность */
+    --radius:14px;
+    --shadow:0 8px 30px rgba(0,0,0,.45);
+    --hairline:1px solid rgba(203,193,242,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.6;
+    font-size:17px;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;color:var(--choco);font-weight:600}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:var(--cream)}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  section{padding:88px 0}
+  #about,#services,#portfolio,#reviews,#contact{border-top:var(--hairline)}
+  .section-title{font-size:34px;margin-bottom:12px;text-align:left}
+  .section-sub{color:var(--rose-dark);margin-bottom:44px;font-size:16px;text-align:left}
+
+  /* ---------- Шапка ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(16,19,14,.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(203,193,242,.22);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;color:var(--choco)}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:28px;list-style:none;font-size:15px}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--rose-dark)}
+  .burger{display:none;background:none;border:none;cursor:pointer;font-size:24px;color:var(--choco)}
+
+  /* ---------- Кнопки ---------- */
+  .btn{
+    display:inline-block;padding:14px 34px;border-radius:8px;font-weight:600;font-size:16px;
+    background:var(--rose-dark);color:var(--white);transition:background .2s,transform .2s;border:none;cursor:pointer;
+  }
+  .btn:hover{background:var(--choco);transform:translateY(-2px)}
+  .btn.ghost{
+    background:none;border:none;color:var(--rose-dark);font-weight:600;
+    padding:14px 2px;border-radius:0;border-bottom:1px dashed var(--rose);margin-left:20px;
+  }
+  .btn.ghost:hover{background:none;color:var(--choco);transform:none;border-bottom-color:var(--choco)}
+
+  /* ---------- Hero: текст + живая асимметрия с работами ---------- */
+  .hero{
+    min-height:88vh;display:flex;align-items:center;
+    background:linear-gradient(135deg,#1b241a 0%,var(--cream) 55%,#1a2118 100%);
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(112,102,192,.28),transparent 70%);
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+  .hero .kicker{
+    letter-spacing:.22em;text-transform:uppercase;font-size:16px;font-weight:600;margin-bottom:20px;
+    color:var(--gold);display:inline-block;transform:scaleY(1.28);transform-origin:left center;
+    filter:drop-shadow(0 1px 1px rgba(112,102,192,.45));
+  }
+  .hero h1{font-size:clamp(40px,6vw,72px);line-height:1.08;margin-bottom:20px;color:var(--choco)}
+  .hero p{font-size:20px;margin-bottom:34px;max-width:500px}
+  .hero-visual{position:relative;justify-self:end;width:100%;max-width:460px}
+  .hv-main{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transform:rotate(1.5deg)}
+  .hv-main img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .hv-small{
+    position:absolute;left:-56px;bottom:-42px;width:150px;border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);transform:rotate(-4deg);border:5px solid var(--cream);
+  }
+  .hv-small img{width:100%;aspect-ratio:1;object-fit:cover}
+
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .hero .kicker{animation:rise .6s ease both}
+  .hero h1{animation:rise .6s .08s ease both}
+  .hero p{animation:rise .6s .16s ease both}
+  .hero .hero-ctas{animation:rise .6s .24s ease both}
+  .hero-visual{animation:rise .7s .2s ease both}
+
+  /* ---------- Обо мне ---------- */
+  .about-grid{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center}
+  .about-text h2{text-align:left;margin-bottom:16px}
+  .about-text p{margin-bottom:14px}
+  .about-facts{list-style:none;margin-top:10px;display:grid;gap:10px;font-size:16px}
+  .about-facts li::before{content:"✦ ";color:var(--gold)}
+  .about-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .about-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+
+  /* ---------- Услуги: салонное прайс-меню вместо карточек ---------- */
+  .menu{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  .menu-row{
+    display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;
+    padding:24px 0;border-bottom:var(--hairline);
+  }
+  .menu-row .icon{width:40px;height:40px;filter:drop-shadow(0 2px 6px rgba(154,143,192,.45))}
+  .menu-row .icon svg{width:100%;height:100%;display:block}
+  .menu-row h3{font-size:21px;margin-bottom:4px}
+  .menu-row .desc{font-size:14.5px;line-height:1.5}
+  .menu-side{text-align:right;display:grid;gap:4px}
+  .menu-row .price{font-weight:600;color:var(--gold);font-size:15.5px;white-space:nowrap}
+  .menu-row .time{font-size:12.5px;color:var(--rose-dark)}
+
+  /* ---------- Портфолио: сломанная сетка ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;grid-auto-flow:dense}
+  .frame{position:relative;display:block;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .3s}
+  .frame:hover img{transform:scale(1.04)}
+  .frame.wide{grid-column:span 2}
+  .frame.wide img{aspect-ratio:8/5}
+  .frame .cap{
+    position:absolute;inset:auto 0 0 0;padding:38px 16px 14px;
+    background:linear-gradient(180deg,transparent,rgba(10,12,8,.88));
+    color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.02em;
+    opacity:0;transition:opacity .25s;
+  }
+  .frame:hover .cap{opacity:1}
+
+  /* ---------- Отзывы: единственный акцентный фон ---------- */
+  .reviews{background:#1d1929}
+  .reviews-note{
+    max-width:620px;margin:0 auto;text-align:center;
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:27px;line-height:1.4;color:var(--choco);
+  }
+  .reviews .btn{display:table;margin:26px auto 0}
+
+  /* ---------- Запись и контакты ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .booking-box{
+    background:var(--white);border:1px solid rgba(203,193,242,.16);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);
+    display:grid;gap:16px;
+  }
+  .booking-box p{font-size:16px}
+  .contact-info h3{margin-bottom:14px;font-size:24px}
+  .contact-info ul{list-style:none;display:grid;gap:12px;font-size:16px}
+  .contact-info b{color:var(--choco)}
+  .socials{display:flex;gap:12px;margin-top:18px}
+  .socials a{
+    min-width:46px;height:46px;padding:0 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--white);border:1px solid rgba(203,193,242,.16);box-shadow:var(--shadow);font-size:14px;font-weight:600;color:var(--rose-dark);
+    transition:background .2s,color .2s;letter-spacing:.05em;
+  }
+  .socials a:hover{background:var(--rose-dark);color:var(--white)}
+  .contact-links{display:grid;gap:10px;margin-top:16px;font-size:15.5px}
+  .contact-links a{color:var(--rose-dark);border-bottom:1px dashed var(--rose);width:fit-content;transition:color .2s}
+  .contact-links a:hover{color:var(--choco)}
+  .form-note{font-size:13px;color:var(--rose-dark)}
+
+  /* ---------- Футер: чёрный финал ---------- */
+  footer{background:#000000;color:#e9d9d3;padding:30px 0;font-size:15px}
+  footer a{color:var(--gold);transition:color .2s}
+  footer a:hover{color:#e9d9d3}
+  .footer-inner{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+  .footer-nav{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+  footer .btn{background:var(--gold);color:#1a120e;padding:10px 24px;font-size:14.5px}
+  footer .btn:hover{background:#d9a55e}
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width:820px){
+    .about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero-visual{justify-self:center;max-width:400px;margin-bottom:20px}
+    .hv-small{left:-24px;bottom:-30px;width:140px}
+    .menu{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .frame.wide{grid-column:span 1}
+    .frame.wide img{aspect-ratio:3/4}
+    .section-title{font-size:30px}
+  }
+  @media (max-width:640px){
+    .nav-links{
+      display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--cream);border-bottom:1px solid rgba(203,193,242,.22);
+    }
+    .nav-links.open{display:flex}
+    .nav-links li{padding:14px 20px;border-top:1px solid rgba(203,193,242,.16)}
+    .burger{display:block}
+    section{padding:60px 0}
+    .btn.ghost{margin-left:0;margin-top:10px}
+    .menu-side{text-align:left}
+    .menu-row{grid-template-columns:44px 1fr;grid-template-rows:auto auto}
+    .menu-side{grid-column:2}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= ШАПКА / НАВИГАЦИЯ ======= -->
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top">Оля <span>Лисова</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#services">Услуги и цены</a></li>
+      <li><a href="#portfolio">Портфолио</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contact">Записаться</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<!-- ======= HERO ======= -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-inner">
+      <div class="kicker">Стилист по волосам · Москва</div>
+      <h1>Твоя подруга<br>в мире волос</h1>
+      <p>Меня зовут Оля. 17 лет стригу, крашу и ухаживаю за волосами. Поход ко мне замещает терапию.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="https://t.me/lisovastylist" target="_blank" rel="noopener">Записаться в Telegram</a>
+        <a class="btn ghost" href="#services">Услуги и цены</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-main"><img src="img/work-1.jpg" alt="Работа Оли - окрашенные кудри"></div>
+      <div class="hv-small"><img src="img/avatar-2.jpg" alt="Оля Лисова - стилист по волосам"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ОБО МНЕ ======= -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-photo">
+      <img src="img/avatar-2.jpg" alt="Оля Лисова - стилист по волосам">
+    </div>
+    <div class="about-text">
+      <h2>Обо мне</h2>
+      <p>Меня зовут Оля, я стилист по волосам в Москве. 17 лет стригу, крашу и ухаживаю - это моё призвание, а не просто работа.</p>
+      <p>Инвестировала в обучение больше миллиона рублей и продолжаю расти: слежу за мировыми трендами, посещаю шоу и мастер-классы лучших хайрдрессеров. Верю, что поход к стилисту должен быть маленьким праздником - поход ко мне замещает терапию.</p>
+      <ul class="about-facts">
+        <li>17 лет опыта в стрижках, окрашивании и уходе</li>
+        <li>Более 1 000 000 ₽ инвестировано в обучение</li>
+        <li>Регулярное участие в профессиональных шоу и съёмках</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======= УСЛУГИ И ЦЕНЫ: прайс-меню ======= -->
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title">Услуги и цены</h2>
+    <p class="section-sub">Актуальные цены и свободные окошки - в Telegram <a href="https://t.me/lisovastylist" target="_blank" rel="noopener" style="color:var(--rose-dark);border-bottom:1px dashed var(--rose)">@lisovastylist</a></p>
+    <div class="menu">
+      <div class="menu-row">
+        <div class="icon">
+          <!-- hi-tech: стрижка (геометрические ножницы) -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="hg1" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#9a8fc0"/><stop offset="1" stop-color="#8b9f7b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="12" cy="12" r="5.5" stroke="url(#hg1)" stroke-width="2.2"/>
+            <circle cx="12" cy="36" r="5.5" stroke="url(#hg1)" stroke-width="2.2"/>
+            <path d="M16.5 15.5 L38 33.5 M16.5 32.5 L38 14.5" stroke="url(#hg1)" stroke-width="2.2"/>
+            <path d="M34 7 h7 M37.5 3.5 v7" stroke="#8b9f7b" stroke-width="1.6"/>
+            <path d="M6 24 h4" stroke="#9a8fc0" stroke-width="1.6" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Стрижки</h3>
+          <p class="desc">Женские стрижки любой сложности: от классики до актуальных трендовых форм.</p>
+        </div>
+        <div class="menu-side">
+          <div class="price">стоимость уточняйте</div>
+          <div class="time">в Telegram</div>
+        </div>
+      </div>
+      <div class="menu-row">
+        <div class="icon">
+          <!-- hi-tech: окрашивание (капля в орбите) -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="hg2" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#9a8fc0"/><stop offset="1" stop-color="#8b9f7b"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 5 C29.5 13.5 33.5 19 33.5 25.5 a9.5 9.5 0 1 1 -19 0 C14.5 19 18.5 13.5 24 5 Z" stroke="url(#hg2)" stroke-width="2.2"/>
+            <circle cx="41" cy="12" r="3.4" stroke="#8b9f7b" stroke-width="1.8" stroke-dasharray="2.4 2.6"/>
+            <path d="M24 21 v5 M21.8 23.5 h4.4" stroke="#9a8fc0" stroke-width="1.6"/>
+            <path d="M8 38 h5 M10.5 35.5 v5" stroke="#8b9f7b" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Окрашивание</h3>
+          <p class="desc">Сложные техники окрашивания, поддержание цвета, тонирование.</p>
+        </div>
+        <div class="menu-side">
+          <div class="price">стоимость уточняйте</div>
+          <div class="time">в Telegram</div>
+        </div>
+      </div>
+      <div class="menu-row">
+        <div class="icon">
+          <!-- hi-tech: укладка (потоки-линиции) -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round">
+            <defs>
+              <linearGradient id="hg3" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#9a8fc0"/><stop offset="1" stop-color="#8b9f7b"/>
+              </linearGradient>
+            </defs>
+            <path d="M6 14 C16 8 20 20 30 14 C34 11.6 38 11 42 12.5" stroke="url(#hg3)" stroke-width="2.2"/>
+            <path d="M6 24 C16 18 20 30 30 24 C34 21.6 38 21 42 22.5" stroke="url(#hg3)" stroke-width="2.2"/>
+            <path d="M6 34 C16 28 20 40 30 34 C34 31.6 38 31 42 32.5" stroke="url(#hg3)" stroke-width="2.2"/>
+            <circle cx="43.5" cy="12" r="1.8" fill="#8b9f7b"/>
+            <circle cx="43.5" cy="22" r="1.8" fill="#8b9f7b"/>
+            <circle cx="43.5" cy="32" r="1.8" fill="#8b9f7b"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Причёски и укладки</h3>
+          <p class="desc">Вечерние, свадебные и повседневные причёски, укладки на мероприятия.</p>
+        </div>
+        <div class="menu-side">
+          <div class="price">стоимость уточняйте</div>
+          <div class="time">в Telegram</div>
+        </div>
+      </div>
+      <div class="menu-row">
+        <div class="icon">
+          <!-- hi-tech: уход (блеск-ромб с лучами) -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="hg4" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#9a8fc0"/><stop offset="1" stop-color="#8b9f7b"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 8 L33 24 L24 40 L15 24 Z" stroke="url(#hg4)" stroke-width="2.2"/>
+            <path d="M24 15 L29 24 L24 33 L19 24 Z" stroke="url(#hg4)" stroke-width="1.6"/>
+            <path d="M24 2.5 v3 M24 42.5 v3 M2.5 24 h3 M42.5 24 h3 M8 8 l2 2 M38 38 l2 2 M40 8 l-2 2 M10 38 l-2 2" stroke="#8b9f7b" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Уход за волосами</h3>
+          <p class="desc">Восстанавливающие процедуры, кератин, ботокс - здоровые волосы как результат.</p>
+        </div>
+        <div class="menu-side">
+          <div class="price">стоимость уточняйте</div>
+          <div class="time">в Telegram</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ПОРТФОЛИО ======= -->
+<section id="portfolio">
+  <div class="container">
+    <h2 class="section-title">Портфолио</h2>
+    <p class="section-sub">Работы из Telegram-канала @lisovastylist</p>
+    <div class="gallery">
+      <a class="frame wide" href="https://t.me/lisovastylist" target="_blank" rel="noopener">
+        <img src="img/work-1.jpg" alt="Работа стилиста - фото 1" loading="lazy">
+        <span class="cap">Больше работ в Telegram</span>
+      </a>
+      <a class="frame" href="https://t.me/lisovastylist" target="_blank" rel="noopener">
+        <img src="img/work-2.jpg" alt="Работа стилиста - фото 2" loading="lazy">
+        <span class="cap">Больше работ в Telegram</span>
+      </a>
+      <a class="frame" href="https://t.me/lisovastylist" target="_blank" rel="noopener">
+        <img src="img/work-3.jpg" alt="Работа стилиста - фото 3" loading="lazy">
+        <span class="cap">Больше работ в Telegram</span>
+      </a>
+      <a class="frame wide" href="https://t.me/lisovastylist" target="_blank" rel="noopener">
+        <img src="img/work-4.jpg" alt="Работа стилиста - фото 4" loading="lazy">
+        <span class="cap">Больше работ в Telegram</span>
+      </a>
+      <a class="frame" href="https://t.me/lisovastylist" target="_blank" rel="noopener">
+        <img src="img/work-5.jpg" alt="Работа стилиста - фото 5" loading="lazy">
+        <span class="cap">Больше работ в Telegram</span>
+      </a>
+      <a class="frame wide" href="https://t.me/lisovastylist" target="_blank" rel="noopener">
+        <img src="img/work-6.jpg" alt="Работа стилиста - фото 6" loading="lazy">
+        <span class="cap">Больше работ в Telegram</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ОТЗЫВЫ ======= -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <h2 class="section-title">Отзывы</h2>
+    <p class="reviews-note">Реальные отзывы клиентов скоро появятся здесь. А пока - портфолио выше и свежие работы в Telegram-канале.</p>
+    <a class="btn" href="https://t.me/lisovastylist" target="_blank" rel="noopener">Смотреть работы и отзывы в Telegram</a>
+  </div>
+</section>
+
+<!-- ======= ЗАПИСЬ И КОНТАКТЫ ======= -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Записаться</h2>
+    <p class="section-sub">Напишите мне - подберём время и обсудим задачу</p>
+    <div class="contact-grid">
+      <div class="booking-box">
+        <h3 style="font-size:24px">Онлайн-запись</h3>
+        <p>Самый быстрый способ - Telegram: отвечаю лично, покажу свободные окошки и помогу определиться с услугой.</p>
+        <a class="btn" href="https://t.me/lisovastylist" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn ghost" href="https://taplink.cc/lisova_stylist" target="_blank" rel="noopener" style="margin-left:0">Онлайн-запись на Taplink</a>
+        <p class="form-note">Кнопки ведут на страницы мастера: Telegram @lisovastylist и Taplink-страница записи.</p>
+      </div>
+      <div class="contact-info">
+        <h3>Контакты</h3>
+        <ul>
+          <li><b>Город:</b> Москва</li>
+          <li><b>Адрес студии:</b> ул. Новолесная, д. 5</li>
+          <li><b>Telegram:</b> <a href="https://t.me/lisovastylist" target="_blank" rel="noopener" style="color:var(--rose-dark);border-bottom:1px dashed var(--rose)">@lisovastylist</a></li>
+          <li><b>Часы работы:</b> уточняйте при записи</li>
+        </ul>
+        <div class="socials">
+          <a href="https://t.me/lisovastylist" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="MAX">MAX</a>
+          <a href="#" aria-label="ВКонтакте">VK</a>
+        </div>
+        <div class="contact-links">
+          <a href="https://t.me/lisovastylist" target="_blank" rel="noopener">Telegram: t.me/lisovastylist</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ФУТЕР ======= -->
+<footer>
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Оля Лисова · Lisova stylist · Москва</p>
+    <nav class="footer-nav" aria-label="Навигация в подвале">
+      <a href="#about">Обо мне</a>
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Запись</a>
+      <a href="#top">Наверх ↑</a>
+    </nav>
+    <a class="btn" href="https://t.me/lisovastylist" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+  navLinks.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') { navLinks.classList.remove('open'); }
+  });
+  // Текущий год в футере
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

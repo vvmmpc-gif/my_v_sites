@@ -1,0 +1,9 @@
+{
+  "name": "lisova-stylist-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт мастера по уходу за волосами (Оля Лисова, Москва)",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}
